@@ -42,12 +42,18 @@
       "expo-image",
       "expo-status-bar",
       "expo-web-browser",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-widgets"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "owner": "benjessup"
+    "owner": "benjessup",
+    "extra": {
+      "eas": {
+        "projectId": "c276f781-963a-431a-9453-da620125d864"
+      }
+    }
   }
 }

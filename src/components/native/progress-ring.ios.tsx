@@ -1,5 +1,5 @@
 import { Gauge, Text } from "@expo/ui/swift-ui";
-import { font, gaugeStyle, scaleEffect, tint } from "@expo/ui/swift-ui/modifiers";
+import { font, frame, gaugeStyle, scaleEffect, tint } from "@expo/ui/swift-ui/modifiers";
 
 import { NativeHost } from "./native-host";
 import type { ProgressRingProps } from "./progress-ring.types";
@@ -13,7 +13,12 @@ export function ProgressRing({ value, total, label, color, size = 96 }: Progress
         min={0}
         max={total}
         currentValueLabel={<Text modifiers={[font({ size: 13, weight: "semibold", design: "rounded" })]}>{label}</Text>}
-        modifiers={[gaugeStyle("circularCapacity"), tint(color), scaleEffect(size / 56)]}
+        modifiers={[
+          gaugeStyle("circularCapacity"),
+          tint(color),
+          scaleEffect(size / 56),
+          frame({ width: size, height: size, alignment: "center" }),
+        ]}
       />
     </NativeHost>
   );

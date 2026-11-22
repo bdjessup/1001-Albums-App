@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 import { formatAverage } from "@/core/album";
 import type { Disagreement, GroupStat } from "@/core/stats";
@@ -7,6 +7,7 @@ import type { HistoryEntry } from "@/core/types";
 import { useTheme } from "@/theme/theme-context";
 import { AlbumCover } from "./album-cover";
 import { Icon, type IconName } from "./icon";
+import { LinkPressable } from "./link-pressable";
 import { AppText } from "./text";
 
 const countFormat = new Intl.NumberFormat();
@@ -87,9 +88,9 @@ function AlbumLink({ entry, children }: { entry: HistoryEntry; children: React.R
   const theme = useTheme();
   return (
     <Link href={{ pathname: "/album/[slug]", params: { slug: entry.album.slug } }} asChild>
-      <Pressable android_ripple={{ color: theme.colors.fill }} style={({ pressed }) => [pressed && theme.isIOS && { opacity: 0.6 }]}>
+      <LinkPressable android_ripple={{ color: theme.colors.fill }} pressedStyle={theme.isIOS ? { opacity: 0.6 } : undefined}>
         {children}
-      </Pressable>
+      </LinkPressable>
     </Link>
   );
 }

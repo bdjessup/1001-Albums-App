@@ -14,10 +14,15 @@
       "autoIncrement": true
     },
     "production": {
+      "distribution": "store",
       "autoIncrement": true
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "ascAppId": "6834926788"
+      }
+    }
   }
 }
