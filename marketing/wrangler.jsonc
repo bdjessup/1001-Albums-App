@@ -3,8 +3,8 @@
   "name": "liner-marketing",
   "workers_dev": false,
   // The marketing site's custom domain. Deploying this Worker creates the
-  // 1001.properapplications.net record and route in Cloudflare. Merging to
-  // the default branch deploys (see README).
+  // 1001.properapplications.net record and route in Cloudflare. Merges deploy
+  // through Workers Builds (see README).
   "routes": [{ "pattern": "1001.properapplications.net", "custom_domain": true }],
   "compatibility_date": "2026-05-19",
   "compatibility_flags": ["nodejs_compat"],

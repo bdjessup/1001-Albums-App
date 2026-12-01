@@ -60,19 +60,27 @@ wording if the copy changes, and don't use the generator's logo or artwork.
 
 ## Deploying
 
-Merging a pull request that changes `marketing/` deploys the site. The
-`Deploy marketing site` workflow (`.github/workflows/deploy-marketing.yml`) runs on the default
-branch only: it typechecks, tests, builds and then runs `wrangler deploy`. Pull requests and other
-branches never deploy. You can also run it by hand from the Actions tab.
+Merges to the default branch (`claude/charming-faraday-l3r9gx`) that touch `marketing/` deploy
+through Cloudflare's Git integration (Workers Builds), the same way the studio site deploys.
+The Worker's build settings in the Cloudflare dashboard are:
 
-It needs two repository secrets, under Settings > Secrets and variables > Actions:
+| Setting | Value |
+| --- | --- |
+| Worker name | `liner-marketing` (must match `name` in `wrangler.jsonc`) |
+| Repository and production branch | `bdjessup/1001-Albums-App`, `claude/charming-faraday-l3r9gx` |
+| Root directory | `marketing` |
+| Build command | `bun run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build watch paths | include `marketing/*` |
+| Builds for non-production branches | off |
 
-- `CLOUDFLARE_API_TOKEN`: an API token made from the "Edit Cloudflare Workers" template, scoped to
-  your account and the properapplications.net zone (the zone needs Workers Routes: Edit for the
-  custom domain).
-- `CLOUDFLARE_ACCOUNT_ID`: the account that owns properapplications.net.
-
-Without them the workflow stops before deploying and says which secrets are missing.
+If the default branch is renamed, change the production branch to match.
 
 `wrangler.jsonc` routes the Worker to `1001.properapplications.net` as a custom domain, so the
-**first** deploy creates that DNS record and route in the properapplications.net zone.
+first deploy creates that DNS record and route in the properapplications.net zone.
+
+To deploy by hand instead, from this folder:
+
+```bash
+bun install && bun run build && bunx wrangler deploy
+```
