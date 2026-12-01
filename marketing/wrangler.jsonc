@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "liner-marketing",
+  "workers_dev": false,
+  // The marketing site's custom domain. Deploying this Worker creates the
+  // 1001.properapplications.net record and route in Cloudflare, so the
+  // first deploy needs Ben's go-ahead (see README).
+  "routes": [{ "pattern": "1001.properapplications.net", "custom_domain": true }],
+  "compatibility_date": "2026-05-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  // No analytics, cookies or third-party scripts. Workers observability keeps
+  // only Cloudflare's own request logs for debugging.
+  "observability": { "enabled": true }
+}
