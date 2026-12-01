@@ -60,7 +60,19 @@ wording if the copy changes, and don't use the generator's logo or artwork.
 
 ## Deploying
 
+Merging a pull request that changes `marketing/` deploys the site. The
+`Deploy marketing site` workflow (`.github/workflows/deploy-marketing.yml`) runs on the default
+branch only: it typechecks, tests, builds and then runs `wrangler deploy`. Pull requests and other
+branches never deploy. You can also run it by hand from the Actions tab.
+
+It needs two repository secrets, under Settings > Secrets and variables > Actions:
+
+- `CLOUDFLARE_API_TOKEN`: an API token made from the "Edit Cloudflare Workers" template, scoped to
+  your account and the properapplications.net zone (the zone needs Workers Routes: Edit for the
+  custom domain).
+- `CLOUDFLARE_ACCOUNT_ID`: the account that owns properapplications.net.
+
+Without them the workflow stops before deploying and says which secrets are missing.
+
 `wrangler.jsonc` routes the Worker to `1001.properapplications.net` as a custom domain, so the
-**first** `bunx wrangler deploy` creates that DNS record and route in the properapplications.net
-zone. Only deploy with Ben's go-ahead. Nothing deploys this site automatically: the repo's
-`Check` workflow only checks the app.
+**first** deploy creates that DNS record and route in the properapplications.net zone.
