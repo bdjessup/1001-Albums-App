@@ -20,6 +20,7 @@ Expo iOS/Android app for 1001 Albums Generator. Use Bun; routes are in `src/app`
 
 - The working branch is `claude/charming-faraday-l3r9gx`, the GitHub default branch. Treat it as `main`: every change goes through a pull request into it, and never push to it or to the older `main` branch directly. Renaming it is Ben's call.
 
+<!-- home-repo:shared-rules start -->
 ## Shared rules
 
 These rules apply in every one of Ben's repos. Repo-specific rules in this file add to them.
@@ -43,3 +44,15 @@ These rules apply in every one of Ben's repos. Repo-specific rules in this file 
 - Say when you are unsure instead of guessing.
 - Default stack for new work: Cloudflare Workers with TanStack Start on the web, Railway for larger backends, and Expo with `@expo/ui` wherever possible for mobile. Do not migrate an existing app's framework or host without Ben's approval.
 - On Apple platforms, follow Apple's Human Interface Guidelines and use native controls and Liquid Glass. On Android, keep native Material views.
+<!-- home-repo:shared-rules end -->
+
+<!-- home-repo:store-assets start -->
+### Store screenshots and art
+
+These apply in every repo that ships an app to the App Store or Google Play.
+
+- When a change alters what people see in the app, recapture the affected store screenshots in the same task, at every size the listing uses (including iPhone Duo outer and inner, and iPad), and rebuild the App Store header and search results art if it shows the changed screens. Capture from the changed build with the repo's capture tooling. Never edit old images to match.
+- Before submitting a store version, compare its screenshots and art with the build being submitted. Recapture anything that shows UI that has since changed.
+- In the PR, say which screenshots were recaptured, or why none needed to be. If a capture can't run, say so and list the screens that are now out of date.
+- Uploading new screenshots or art is a store metadata push, so it still needs Ben's go-ahead.
+<!-- home-repo:store-assets end -->
