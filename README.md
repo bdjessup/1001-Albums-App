@@ -51,6 +51,7 @@ src/
   data/         TanStack Query (persisted to SQLite), Jotai settings, album-art colours, actions
   components/   Shared UI; native/ holds the per-platform pairs
   theme/        Semantic tokens resolved per platform, navigation chrome
+marketing/      The public web page (1001.properapplications.net), its own TanStack Start site: see marketing/README.md
 ```
 
 ## Data

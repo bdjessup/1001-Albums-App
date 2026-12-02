@@ -1,0 +1,35 @@
+# 1001 Companion
+
+> 1001 Companion (full name 1001 Albums Companion) is an independent iPhone and iPad app for people following a project on 1001 Albums Generator (https://1001albumsgenerator.com). It shows today's album with one-tap listening on the user's streaming service, their full history and their listening stats. Coming soon to the App Store.
+
+1001 Companion is made by Proper Applications Studio LLC, a small independent app studio (https://properapplications.net). It is not affiliated with, endorsed by or sponsored by 1001 Albums Generator.
+
+## How it works
+
+1. **Connect**: type a 1001 Albums Generator project name (the last part of the project's address) or paste the project link. There is no account to create in the app.
+2. **Listen**: today's album opens with its cover, year, genres and notes. The Play button opens it on the chosen service: Spotify, Apple Music, YouTube Music, Tidal, Deezer, Amazon Music or Qobuz. Other services are in the More menu.
+3. **Rate**: ratings and reviews are saved on the 1001 Albums Generator website because its API is read-only. "Rate on 1001 Albums" opens the project page inside the app, and the app refreshes on return.
+
+## Key features
+
+- Today's album, numbered (for example "Album 412 of 1,001"), with a colour-washed cover and genres
+- History of every album given, grouped by month, searchable by album, artist, genre or year, filterable by rating
+- Stats: progress through the list, average rating against everyone's average for the same albums, longest rating streak, reviews written, albums not listened to, rating distribution, five-star albums, favourite and most common genres, decades
+- The albums the user rated furthest above and below everyone else
+- Colours taken from each album's cover art (optional)
+- Opens instantly and works offline from an on-device cache; requests to the generator's API are rate-limited to about three a minute
+- Native iOS design: tabs, search, menus and settings, Liquid Glass on iOS 26, light and dark mode, iPad support
+
+## Privacy
+
+No account and no sign-up; the app only needs the public project name. Settings and the cached project stay on the device. The app talks to 1001 Albums Generator's public API and loads album art from the links that API provides. No advertising, no analytics SDKs, no tracking.
+
+## Links
+
+- [1001 Companion](https://1001.properapplications.net/)
+- [Proper Applications](https://properapplications.net)
+- [1001 Albums Generator](https://1001albumsgenerator.com) (independent website; not run by Proper Applications)
+
+## Contact
+
+- contact@properapplications.net
