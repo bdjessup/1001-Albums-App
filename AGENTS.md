@@ -55,4 +55,11 @@ These apply in every repo that ships an app to the App Store or Google Play.
 - Before submitting a store version, compare its screenshots and art with the build being submitted. Recapture anything that shows UI that has since changed.
 - In the PR, say which screenshots were recaptured, or why none needed to be. If a capture can't run, say so and list the screens that are now out of date.
 - Uploading new screenshots or art is a store metadata push, so it still needs Ben's go-ahead.
+
+### Release notes
+
+- Write every update's release notes (App Store "What's New", Google Play release notes and TestFlight "What to Test") as a short bulleted list, one change per bullet. Never write them as a paragraph, and add no intro line or sign-off.
+- Keep each bullet to a short phrase or one short sentence, for example "• Widgets refresh faster". List only changes people will notice, most important first, and fold small fixes into one bullet such as "• Bug fixes".
+- Store fields are plain text, so start each line with "• " rather than Markdown.
+- Changing release notes in App Store Connect or Play Console is a store metadata push, so it needs Ben's go-ahead.
 <!-- home-repo:store-assets end -->
