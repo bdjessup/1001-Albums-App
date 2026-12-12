@@ -1,3 +1,4 @@
+import { isShareId } from "./projects";
 import { InvalidResponseError, normalizeAlbumStats, normalizeProject } from "./normalize";
 import type { AlbumStats, Project } from "./types";
 
@@ -84,21 +85,27 @@ export function createRateLimiter({
 export function parseProjectInput(input: string): string | null {
   let text = input.trim();
   if (!text) return null;
-  const match = text.match(/1001albumsgenerator\.com\/(?:api\/v1\/projects\/)?([^/?#\s]+)/i);
-  if (match?.[1]) text = match[1];
+  if (/^(?:https?:\/\/)?(?:www\.)?1001albumsgenerator\.com(?:[/?#]|$)/i.test(text)) {
+    const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+    const share = url.pathname.match(/^\/shares\/([a-f\d]{24})(?:\/top)?\/?$/i);
+    if (share) return share[1]!;
+    const path = url.pathname.match(/^\/(?:api\/v1\/projects\/)?([^/]+)\/?$/i);
+    if (!path) return null;
+    text = path[1]!;
+  }
   try {
     text = decodeURIComponent(text);
   } catch {
-    // Leave malformed escapes as typed.
+    return null;
   }
   text = text.replace(/^@/, "").trim();
-  if (!text || /[/?#]/.test(text)) return null;
-  if (/^(api|groups|albums|info|faq|about)$/i.test(text)) return null;
+  if (!text || /[\\/?#:\u0000-\u001f]/u.test(text) || /^\.{1,2}$/.test(text)) return null;
+  if (/^(api|groups|albums|info|faq|about|shares|history|stats|summary|third-party-apps)$/i.test(text)) return null;
   return text;
 }
 
 /** The project's page on the website, where ratings and reviews are written. */
-export const projectPageUrl = (projectId: string) => `${SITE_URL}/${encodeURIComponent(projectId)}`;
+export const projectPageUrl = (projectId: string) => `${SITE_URL}/${isShareId(projectId) ? "shares/" : ""}${encodeURIComponent(projectId)}`;
 
 function parseRetryAfter(header: string | null, now: number): number | undefined {
   if (!header) return undefined;
@@ -163,7 +170,7 @@ export function createAlbumsClient({
   return {
     async getProject(projectId, { signal } = {}) {
       const json = await getJson(`/projects/${encodeURIComponent(projectId)}`, "Project", signal);
-      return parse(() => normalizeProject(json));
+      return parse(() => normalizeProject(json, projectId));
     },
     async getAlbumStats({ signal } = {}) {
       const json = await getJson("/albums/stats", "Album stats", signal);

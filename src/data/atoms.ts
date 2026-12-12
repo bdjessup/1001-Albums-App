@@ -2,6 +2,7 @@ import { atom, createStore } from "jotai";
 import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import Storage from "expo-sqlite/kv-store";
 
+import { savedProjects, selectProject } from "@/core/projects";
 import type { HistorySort, RatingFilter } from "@/core/history";
 import { DEFAULT_STREAMING_SERVICE, type StreamingServiceId } from "@/core/streaming";
 
@@ -27,8 +28,17 @@ function persisted<T>(key: string, initialValue: T) {
   return atomWithStorage<T>(`liner.${key}`, initialValue, storage, { getOnInit: true });
 }
 
-/** The 1001 Albums Generator project this device follows, or null. */
-export const projectIdAtom = persisted<string | null>("projectId", null);
+// Store membership and selection in one SQLite value so a switch is atomic.
+const storedProjectsAtom = persisted<string[] | string | null>("projectId", null);
+export const projectIdsAtom = atom((get) => savedProjects(get(storedProjectsAtom)));
+export const projectIdAtom = atom((get) => get(projectIdsAtom)[0] ?? null);
+
+export const selectProjectAtom = atom(null, (get, set, id: string) => {
+  set(storedProjectsAtom, selectProject(get(projectIdsAtom), id));
+});
+export const removeProjectAtom = atom(null, (get, set, id: string) => {
+  set(storedProjectsAtom, get(projectIdsAtom).filter((project) => project !== id));
+});
 
 export const preferredServiceAtom = persisted<StreamingServiceId>("preferredService", DEFAULT_STREAMING_SERVICE);
 

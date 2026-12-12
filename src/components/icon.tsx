@@ -8,6 +8,7 @@ import type { ColorValue, StyleProp, ViewStyle } from "react-native";
  */
 export const ICONS = {
   today: { ios: "opticaldisc", android: "album" },
+  projects: { ios: "folder", android: "folder" },
   history: { ios: "rectangle.stack", android: "library_music" },
   stats: { ios: "chart.bar", android: "bar_chart" },
   settings: { ios: "gearshape", android: "settings" },

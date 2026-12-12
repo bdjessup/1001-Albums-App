@@ -1,5 +1,7 @@
 import { StyleSheet, View } from "react-native";
 
+import { isShareId } from "@/core/projects";
+import { useProjectId } from "@/data/queries";
 import { formatAverage } from "@/core/album";
 import type { NumberedEntry } from "@/core/history";
 import type { Album } from "@/core/types";
@@ -37,6 +39,7 @@ export function AlbumBody({
 }) {
   const theme = useTheme();
   const { primary, others } = usePreferredLinks(album);
+  const shared = isShareId(useProjectId() ?? "");
   const rateOnSite = useRateOnSite();
   const rating = entry?.rating ?? null;
   const yourStars = typeof rating === "number" ? rating : null;
@@ -47,8 +50,8 @@ export function AlbumBody({
       <ListenActions album={album} primary={primary} others={others} accent={colors?.accent ?? theme.colors.accent} />
 
       <Section
-        title="Your rating"
-        footer="Ratings are saved on the 1001 Albums website because its API is read-only."
+        title={shared ? "Project rating" : "Your rating"}
+        footer={shared ? "You are following a public project summary." : "Ratings are saved on the 1001 Albums website because its API is read-only."}
         padded={false}
       >
         <Rows>
@@ -65,8 +68,8 @@ export function AlbumBody({
           ) : null}
           <ActionRow
             icon="rate"
-            label={rating === null ? "Rate on 1001 Albums" : "Edit rating on 1001 Albums"}
-            detail={rating === null && isToday ? "Ratings sync back here after you save" : undefined}
+            label={shared ? "View public summary" : rating === null ? "Rate on 1001 Albums" : "Edit rating on 1001 Albums"}
+            detail={!shared && rating === null && isToday ? "Ratings sync back here after you save" : undefined}
             onPress={rateOnSite}
             external
           />
@@ -130,6 +133,9 @@ export function AlbumBody({
 
 const styles = StyleSheet.create({
   container: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
     gap: 24,
     paddingHorizontal: 16,
     paddingTop: 8,
@@ -151,6 +157,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   globalDetail: {
+    flex: 1,
     gap: 4,
   },
   delta: {
