@@ -1,11 +1,11 @@
 import { Button } from "@expo/ui";
-import { useSetAtom } from "jotai";
-import { useState } from "react";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";
 
 import { isApiError, parseProjectInput, SITE_URL } from "@/core/client";
 import { openReader } from "@/data/actions";
-import { projectIdAtom } from "@/data/atoms";
+import { projectIdsAtom, selectProjectAtom } from "@/data/atoms";
 import { fetchProject } from "@/data/queries";
 import { useTheme } from "@/theme/theme-context";
 import { NativeHost } from "./native/native-host";
@@ -37,27 +37,38 @@ function errorMessage(error: unknown, projectId: string): string {
  */
 export function ConnectForm({ initialValue = "", onConnected }: { initialValue?: string; onConnected?: () => void }) {
   const theme = useTheme();
-  const setProjectId = useSetAtom(projectIdAtom);
+  const projects = useAtomValue(projectIdsAtom);
+  const select = useSetAtom(selectProjectAtom);
+  const pending = useRef(false);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const [text, setText] = useState(initialValue);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const submit = async () => {
+    if (pending.current) return;
     const projectId = parseProjectInput(text);
     if (!projectId) {
       setError("Enter your project name, or paste your project's link.");
       return;
     }
+    pending.current = true;
     setChecking(true);
     setError(null);
     try {
-      await fetchProject(projectId);
-      setProjectId(projectId);
+      if (!projects.some((id) => id.toLowerCase() === projectId.toLowerCase())) await fetchProject(projectId);
+      if (!mounted.current) return;
+      select(projectId);
       onConnected?.();
     } catch (caught) {
-      setError(errorMessage(caught, projectId));
+      if (mounted.current) setError(errorMessage(caught, projectId));
     } finally {
-      setChecking(false);
+      pending.current = false;
+      if (mounted.current) setChecking(false);
     }
   };
 
@@ -96,7 +107,7 @@ export function ConnectForm({ initialValue = "", onConnected }: { initialValue?:
         ]}
       />
       <AppText variant="footnote" tone="secondary" color={error ? theme.colors.negative : undefined} style={styles.help}>
-        {error ?? "It's the last part of your project's address: 1001albumsgenerator.com/your-name"}
+        {error ?? "Use the name at the end of your project address, or paste a project or public summary link."}
       </AppText>
 
       <View style={styles.button}>

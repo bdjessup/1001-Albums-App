@@ -1,6 +1,6 @@
 import { Link } from "expo-router";
 import { memo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { releaseYear } from "@/core/album";
 import type { NumberedEntry } from "@/core/history";
@@ -8,6 +8,7 @@ import { pickStreamingLinks, type StreamingServiceId } from "@/core/streaming";
 import { openExternal, shareAlbum } from "@/data/actions";
 import { useTheme } from "@/theme/theme-context";
 import { AlbumCover } from "./album-cover";
+import { LinkPressable } from "./link-pressable";
 import { RatingStars } from "./rating";
 import { AppText } from "./text";
 
@@ -34,13 +35,14 @@ export const HistoryRow = memo(function HistoryRow({
   return (
     <Link href={{ pathname: "/album/[slug]", params: { slug: album.slug, position: String(entry.position) } }} asChild>
       <Link.Trigger>
-        <Pressable
+        <LinkPressable
           android_ripple={{ color: theme.colors.fill }}
-          style={({ pressed }) => [styles.row, pressed && theme.isIOS && { backgroundColor: theme.colors.fill }]}
+          style={styles.row}
+          pressedStyle={theme.isIOS ? { backgroundColor: theme.colors.fill } : undefined}
           accessibilityHint="Opens the album"
         >
           <Link.AppleZoom>
-            <View>
+            <View collapsable={false}>
               <AlbumCover album={album} size={56} />
             </View>
           </Link.AppleZoom>
@@ -56,7 +58,7 @@ export const HistoryRow = memo(function HistoryRow({
           <AppText variant="caption" tone="tertiary" tabular>
             {entry.number}
           </AppText>
-        </Pressable>
+        </LinkPressable>
       </Link.Trigger>
       {theme.isIOS ? <Link.Preview /> : null}
       {theme.isIOS ? (

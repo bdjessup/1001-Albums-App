@@ -8,6 +8,7 @@ import { Icon } from "@/components/icon";
 import { HeaderActions } from "@/components/native/header-actions";
 import { ScreenMessage } from "@/components/native/screen-message";
 import { ErrorView, LoadingView } from "@/components/query-state";
+import { ProjectMenu } from "@/components/project-menu";
 import { AppText } from "@/components/text";
 import { currentAlbumNumber } from "@/core/history";
 import { computeStats, globalRatingFor, LIST_SIZE } from "@/core/stats";
@@ -31,12 +32,15 @@ export default function TodayScreen() {
   const colors = useAlbumColors(album);
 
   const actions = (
-    <HeaderActions
-      actions={[
-        ...(album ? [{ id: "share", icon: "share" as const, label: "Share album", onPress: () => shareAlbum(album) }] : []),
-        { id: "settings", icon: "settings", label: "Settings", onPress: () => router.push("/settings") },
-      ]}
-    />
+    <>
+      <ProjectMenu />
+      <HeaderActions
+        actions={[
+          ...(album ? [{ id: "share", icon: "share" as const, label: "Share album", onPress: () => shareAlbum(album) }] : []),
+          { id: "settings", icon: "settings", label: "Settings", onPress: () => router.push("/settings") },
+        ]}
+      />
+    </>
   );
 
   if (isPending) {
