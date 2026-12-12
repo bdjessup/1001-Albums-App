@@ -2,13 +2,15 @@ import { Button, FieldGroup, ListItem, Switch, Text } from "@expo/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Application from "expo-application";
 import { router, Stack } from "expo-router";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Alert, StyleSheet } from "react-native";
 
 import { sfSymbol } from "@/components/icon";
 import { NativeHost } from "@/components/native/native-host";
 import { SettingsChoice } from "@/components/native/settings-choice";
 import { projectPageUrl, SITE_URL } from "@/core/client";
+import { projectLabel } from "@/core/projects";
+import { projectKey } from "@/data/queries";
 import { STREAMING_SERVICES, isStreamingServiceId, DEFAULT_STREAMING_SERVICE } from "@/core/streaming";
 import { openReader, selectionHaptic } from "@/data/actions";
 import {
@@ -16,6 +18,7 @@ import {
   appearanceAtom,
   preferredServiceAtom,
   projectIdAtom,
+  removeProjectAtom,
   type AppearancePreference,
 } from "@/data/atoms";
 import { useTheme } from "@/theme/theme-context";
@@ -36,22 +39,23 @@ const SERVICE_OPTIONS = STREAMING_SERVICES.map((s) => ({ value: s.id, label: s.n
 export default function SettingsScreen() {
   const theme = useTheme();
   const queryClient = useQueryClient();
-  const [projectId, setProjectId] = useAtom(projectIdAtom);
+  const projectId = useAtomValue(projectIdAtom);
+  const removeProject = useSetAtom(removeProjectAtom);
   const [service, setService] = useAtom(preferredServiceAtom);
   const [appearance, setAppearance] = useAtom(appearanceAtom);
   const [albumColors, setAlbumColors] = useAtom(albumColorsAtom);
   const version = `${Application.nativeApplicationVersion ?? "1.0.0"} (${Application.nativeBuildVersion ?? "dev"})`;
 
-  const disconnect = () =>
-    Alert.alert("Disconnect project?", "Your ratings stay on 1001 Albums Generator. You can reconnect any time.", [
+  const disconnect = () => projectId &&
+    Alert.alert(`Remove ${projectLabel(projectId)} from 1001 Albums Companion?`, "Your ratings stay on 1001 Albums Generator. You can reconnect any time.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Disconnect",
         style: "destructive",
         onPress: () => {
           router.dismissAll();
-          queryClient.clear();
-          setProjectId(null);
+          removeProject(projectId);
+          queryClient.removeQueries({ queryKey: projectKey(projectId), exact: true });
         },
       },
     ]);
@@ -68,11 +72,11 @@ export default function SettingsScreen() {
       <NativeHost style={StyleSheet.absoluteFill}>
         <FieldGroup>
           <FieldGroup.Section title="Project">
-            <ListItem supportingText="Following on 1001 Albums Generator">{projectId ?? "None"}</ListItem>
+            <ListItem supportingText="Following on 1001 Albums Generator">{projectId ? projectLabel(projectId) : "None"}</ListItem>
             <ListItem onPress={() => projectId && openReader(projectPageUrl(projectId))}>
               Open Project Page
             </ListItem>
-            <ListItem onPress={() => router.push("/connect")}>Change Project</ListItem>
+            <ListItem onPress={() => router.push("/connect")}>Add Project</ListItem>
           </FieldGroup.Section>
 
           <FieldGroup.Section title="Listening">
@@ -107,6 +111,7 @@ export default function SettingsScreen() {
 
           <FieldGroup.Section title="About">
             <ListItem supportingText={version}>1001 Albums Companion</ListItem>
+            <ListItem onPress={() => openReader("https://github.com/bdjessup/1001-Albums-App/blob/store-info/store/privacy.md")}>Privacy Policy</ListItem>
             <ListItem onPress={() => openReader(SITE_URL)}>About 1001 Albums Generator</ListItem>
             <FieldGroup.SectionFooter>
               <Text>
