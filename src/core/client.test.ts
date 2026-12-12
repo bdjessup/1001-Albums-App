@@ -14,11 +14,12 @@ describe("parseProjectInput", () => {
     ["https://1001albumsgenerator.com/api/v1/projects/benj", "benj"],
     ["https://1001albumsgenerator.com/my%20project", "my project"],
     ["two words", "two words"],
+    ["1001albumsgenerator.com/shares/5f31c1311efe956f6b6bb065", "5f31c1311efe956f6b6bb065"],
   ])("%j -> %j", (input, expected) => {
     expect(parseProjectInput(input)).toBe(expected);
   });
 
-  it.each(["", "   ", "https://1001albumsgenerator.com/groups", "a/b", "name?x=1"])("rejects %j", (input) => {
+  it.each(["", "   ", "https://1001albumsgenerator.com/groups", "a/b", "name?x=1", "https://fake1001albumsgenerator.com/test", "https://1001albumsgenerator.com/shares/wrong", "1001albumsgenerator.com", "1001albumsgenerator.com/one/two", "%2e%2e"])("rejects %j", (input) => {
     expect(parseProjectInput(input)).toBeNull();
   });
 
@@ -105,6 +106,13 @@ describe("createAlbumsClient", () => {
     expect(error).toBeInstanceOf(ApiError);
     expect((error as ApiError).kind).toBe(kind);
     if (kind === "rate-limited") expect((error as ApiError).retryAfterMs).toBe(30_000);
+  });
+
+  it("opens a public share without a private project name", async () => {
+    const id = "5f31c1311efe956f6b6bb065";
+    const client = createAlbumsClient({ fetch: async () => response(200, { ...projectRaw, name: undefined }), limiter: unlimited });
+    expect((await client.getProject(id)).name).toBe(id);
+    expect(projectPageUrl(id)).toBe("https://1001albumsgenerator.com/shares/" + id);
   });
 
   it("reports network failures as network errors", async () => {
