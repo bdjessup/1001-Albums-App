@@ -1,18 +1,14 @@
 import { router, Stack } from "expo-router";
-import { useAtomValue } from "jotai";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { sfSymbol } from "@/components/icon";
 import { ConnectForm } from "@/components/connect-form";
 import { AppText } from "@/components/text";
-import { projectIdAtom } from "@/data/atoms";
 import { useTheme } from "@/theme/theme-context";
 
-/** Switching to a different project, from Settings. */
 export default function ConnectScreen() {
   const theme = useTheme();
-  const current = useAtomValue(projectIdAtom);
   return (
     <SafeAreaProvider>
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.colors.background }} behavior={theme.isIOS ? "padding" : undefined}>
@@ -25,7 +21,7 @@ export default function ConnectScreen() {
           <SafeAreaView edges={["left", "right"]} cornerAdaptation="horizontal">
             <View style={styles.content}>
               <AppText variant="subheadline" tone="secondary">
-                {`Follow a different 1001 Albums Generator project on this device. Your current project${current ? ` (${current})` : ""} isn't changed.`}
+                Follow another project. You can switch between your projects on Today.
               </AppText>
               <ConnectForm onConnected={() => router.dismissAll()} />
             </View>

@@ -9,16 +9,24 @@
       "distribution": "internal",
       "autoIncrement": true
     },
+    "simulator": {
+      "ios": { "simulator": true },
+      "distribution": "internal"
+    },
     "preview": {
       "distribution": "internal",
       "autoIncrement": true
     },
     "production": {
+      "distribution": "store",
       "autoIncrement": true
     }
   },
   "submit": {
     "production": {
+      "ios": {
+        "ascAppId": "6834926788"
+      },
       "android": {
         "serviceAccountKeyPath": "./google-service-account.json",
         "track": "internal",

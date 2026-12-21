@@ -87,9 +87,10 @@ function normalizeHistoryEntry(value: unknown, index: number): HistoryEntry | nu
   };
 }
 
-export function normalizeProject(value: unknown): Project {
+export function normalizeProject(value: unknown, requestedId?: string): Project {
   if (!isObject(value)) throw new InvalidResponseError("Project response was not an object");
-  const name = str(value.name);
+  // The live endpoint omits the private name from public share responses.
+  const name = str(value.name) ?? (Array.isArray(value.history) && "currentAlbum" in value ? requestedId : undefined);
   if (!name) throw new InvalidResponseError("Project response had no name");
   // The API sends history oldest first; the sort is only a safety net, with
   // API position breaking ties so numbering and order always agree.
