@@ -6,6 +6,7 @@ import * as SystemUI from "expo-system-ui";
 import { Provider, useAtomValue } from "jotai";
 import { useEffect, useMemo } from "react";
 
+import { useAlbumWidget } from "@/data/album-widget";
 import { appStore, projectIdAtom } from "@/data/atoms";
 import { persistOptions, queryClient } from "@/data/query-client";
 import { baseScreenOptions, immersiveScreenOptions } from "@/theme/navigation";
@@ -20,6 +21,7 @@ const hideSplash = () => SplashScreen.hideAsync().catch(() => {});
 function RootStack() {
   const theme = useTheme();
   const projectId = useAtomValue(projectIdAtom);
+  useAlbumWidget();
   const navigationTheme = useMemo(() => makeNavigationTheme(theme), [theme]);
 
   // Paint the window behind React so pushes and sheet transitions never flash
@@ -47,7 +49,7 @@ function RootStack() {
           />
           <Stack.Screen
             name="connect"
-            options={{ title: "Change Project", presentation: theme.isIOS ? "modal" : "card", headerTransparent: false }}
+            options={{ title: "Add Project", presentation: theme.isIOS ? "modal" : "card", headerTransparent: false }}
           />
         </Stack.Protected>
         <Stack.Protected guard={!projectId}>

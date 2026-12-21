@@ -1,0 +1,14 @@
+[
+  { "title": "Field Almanac", "artist": "Mira Vale Workshop", "year": 1976, "genre": "folk", "rating": 4, "average": 3.68, "review": "That little guitar figure kept coming back to me." },
+  { "title": "Out Past the Relay", "artist": "Static Kite Unit", "year": 1983, "genre": "post-punk", "rating": 3, "average": 3.75 },
+  { "title": "Small Hours Atlas", "artist": "Loom Harbor Trio", "year": 1965, "genre": "jazz", "rating": 5, "average": 3.96, "review": "Three players making a whole room feel bigger." },
+  { "title": "Violet Receiver", "artist": "Nine Volt Garden", "year": 1988, "genre": "soul", "rating": 4, "average": 3.57 },
+  { "title": "Letters in Fog", "artist": "Wren Calder", "year": 1996, "genre": "ambient", "rating": 2, "average": 3.47 },
+  { "title": "Rooms in Ochre", "artist": "The Plaster Echo", "year": 1973, "genre": "rock", "rating": 4, "average": 3.62 },
+  { "title": "Countercurrent Maps", "artist": "Vale Relay", "year": 2009, "genre": "electronic", "rating": 3, "average": 3.44 },
+  { "title": "The Blue Stair", "artist": "Ida Kestrel", "year": 1962, "genre": "jazz", "rating": 5, "average": 4.08, "review": "A bass line you could follow in the dark." },
+  { "title": "Soft Signal Study", "artist": "Threadline Choir", "year": 1999, "genre": "electronic", "rating": 4, "average": 3.61 },
+  { "title": "Glass Orchard", "artist": "Nell Astor Quartet", "year": 1979, "genre": "jazz", "rating": 5, "average": 3.85, "review": "The last track brought the opening melody back, softer this time." },
+  { "title": "Copper Hours", "artist": "Sable Relay", "year": 1971, "genre": "soul", "rating": 4, "average": 3.77, "review": "The horn section makes the second side." },
+  { "title": "Night Measure", "artist": "Rook & Dial", "year": 1984, "genre": "electronic", "rating": null, "average": 3.92 }
+]

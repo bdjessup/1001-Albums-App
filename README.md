@@ -26,6 +26,26 @@ bun run check       # all three
 bun run icons       # regenerate app icon, adaptive icon and splash from one SVG
 ```
 
+## TestFlight
+
+The app is linked to [@benjessup/liner on Expo](https://expo.dev/accounts/benjessup/projects/liner) and [App Store Connect](https://appstoreconnect.apple.com/apps/6834926788/testflight/ios). The `production` profile creates a store build, and EAS increments its iOS build number automatically.
+
+After running the checks above, build and submit a new beta:
+
+```sh
+bunx eas-cli@latest build --platform ios --profile production --auto-submit
+```
+
+To submit an existing build without rebuilding:
+
+```sh
+bunx eas-cli@latest submit --platform ios --profile production --id <build-id> --groups "Team (Expo)"
+```
+
+EAS manages the distribution certificate, provisioning profile and App Store Connect API key. Sign in to Expo as `benjessup` when prompted. The Apple Developer team is Proper Applications Studio LLC.
+
+Once Apple finishes processing the build, install it from TestFlight on your iPhone using the Apple account added to the `Team (Expo)` internal testing group. This build runs without Metro or a connection to your Mac. Uploading a beta does not release it on the public App Store.
+
 ## Native on each platform, shared everywhere else
 
 | | iOS | Android |
