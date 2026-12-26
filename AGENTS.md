@@ -23,43 +23,49 @@ Expo iOS/Android app for 1001 Albums Generator. Use Bun; routes are in `src/app`
 <!-- home-repo:shared-rules start -->
 ## Shared rules
 
-These rules apply in every one of Ben's repos. Repo-specific rules in this file add to them.
+These apply in every one of Ben's repos, on top of its own rules. The stricter rule wins. Only Ben changes a rule.
+
+### Write the best solution
+
+- Existing code is not a pattern to copy. Find the simplest design that fully solves the task, and change the code to fit.
+- Improve the code the task touches, and delete what your change replaces.
+- A refactor bigger than the task gets its own PR first. List problems elsewhere in the PR and leave them alone.
+- Keep saved data, APIs that released apps call, and what users see, unless the task is to change them.
+
+### Comments and docs
+
+- Trust code, tests and git history over comments and docs. Fix or delete a wrong one in the same PR. If the code may be what's wrong, ask Ben.
+- Comment only a reason or a risk the code can't show, such as an outside service's bug, in a line or two. Leave comments that tools read, such as lint directives and licenses.
+- Write a doc only for what the code can't show: setup, releases, outside accounts and limits, legal text, decisions, and anything that could lose data or money. Plans, status and audits go in the PR or a GitHub issue.
+- Delete, don't archive: no "outdated" notes, commented-out code or legacy folders. First save any true fact or warning written nowhere else.
 
 ### Git and merging
 
-- Name branches for what the change does, for example `fix-widget-refresh` or `add-export-button`. Never put the agent's or tool's name in a branch name (no `claude/`, `codex/`, `cursor/`, `copilot/` or `gemini/`).
+- Name branches for the change, such as `fix-widget-refresh`, never for the agent or tool.
 - Every change goes through a pull request. Never push to `main`.
-- Auto-merge is allowed only when required checks pass and the PR description documents what changed, why, how it was verified and how to roll it back.
-- Do not auto-merge when the repo runs no checks on pull requests, or when merging deploys to production or ships a store build. Those merges need Ben's go-ahead.
-- Report actual check results and say which checks were not run. Do not assume a failure already existed; compare with the base branch.
+- Auto-merge only when required checks pass and the PR says what changed, why, how it was verified and how to roll it back. Merging needs Ben's go-ahead if the repo runs no PR checks, or if it deploys to production or ships a store build.
+- Report real check results, including checks not run. Compare a failure with the base branch before calling it old.
 
 ### Production and money
 
 - No production deploys, remote (`--remote`) data changes, store uploads or store metadata pushes without Ben's explicit go-ahead in the current task.
-- Be extremely conservative with billing, subscription, in-app purchase and payment code. Every change needs Ben's review and a test. Never create or change store products or prices.
+- Be extremely conservative with billing, subscription, in-app purchase and payment code: change only what the task needs, with a test and Ben's review every time. Never create or change store products or prices.
 - Never commit secrets. Document secret names only, never values.
 
-### Working style
+### Stack
 
 - Say when you are unsure instead of guessing.
-- Default stack for new work: Cloudflare Workers with TanStack Start on the web, Railway for larger backends, and Expo with `@expo/ui` wherever possible for mobile. Do not migrate an existing app's framework or host without Ben's approval.
-- On Apple platforms, follow Apple's Human Interface Guidelines and use native controls and Liquid Glass. On Android, keep native Material views.
+- New work: Cloudflare Workers with TanStack Start, Railway for larger backends, Expo with `@expo/ui` wherever possible. Do not migrate an app's framework or host without Ben's approval.
+- Apple platforms: native controls, Liquid Glass and the Human Interface Guidelines. Android: native Material views.
 <!-- home-repo:shared-rules end -->
 
 <!-- home-repo:store-assets start -->
-### Store screenshots and art
+### Store screenshots and release notes
 
-These apply in every repo that ships an app to the App Store or Google Play.
+For repos that ship to the App Store or Google Play. Uploading any of this is a store metadata push, so it needs Ben's go-ahead.
 
-- When a change alters what people see in the app, recapture the affected store screenshots in the same task, at every size the listing uses (including iPhone Duo outer and inner, and iPad), and rebuild the App Store header and search results art if it shows the changed screens. Capture from the changed build with the repo's capture tooling. Never edit old images to match.
-- Before submitting a store version, compare its screenshots and art with the build being submitted. Recapture anything that shows UI that has since changed.
-- In the PR, say which screenshots were recaptured, or why none needed to be. If a capture can't run, say so and list the screens that are now out of date.
-- Uploading new screenshots or art is a store metadata push, so it still needs Ben's go-ahead.
-
-### Release notes
-
-- Write every update's release notes (App Store "What's New", Google Play release notes and TestFlight "What to Test") as a short bulleted list, one change per bullet. Never write them as a paragraph, and add no intro line or sign-off.
-- Keep each bullet to a short phrase or one short sentence, for example "• Widgets refresh faster". List only changes people will notice, most important first, and fold small fixes into one bullet such as "• Bug fixes".
-- Store fields are plain text, so start each line with "• " rather than Markdown.
-- Changing release notes in App Store Connect or Play Console is a store metadata push, so it needs Ben's go-ahead.
+- When a change alters what people see, recapture the affected store screenshots in the same task, at every size the listing uses (including iPad and iPhone Duo outer and inner), and rebuild store art that shows those screens. Capture from the changed build. Never edit old images to match.
+- In the PR, say which were recaptured or why none were. If a capture can't run, list the screens now out of date.
+- Before submitting a version, compare its screenshots and art with the build and recapture what changed.
+- Write release notes, TestFlight's included, as short plain-text lines that start with "• ", one change people will notice per line, most important first. No intro or sign-off. Fold small fixes into "• Bug fixes".
 <!-- home-repo:store-assets end -->
