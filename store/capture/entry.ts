@@ -1,6 +1,7 @@
 // This entry point is embedded only in the separate screenshot simulator app.
 import { File, Paths } from "expo-file-system";
 import Storage from "expo-sqlite/kv-store";
+import { Appearance } from "react-native";
 
 import type { Album, AlbumRating, HistoryEntry, Project } from "@/core/types";
 import { ApiError } from "@/core/client";
@@ -66,7 +67,7 @@ albumsClient.getAlbumStats = async () => ({
 // Persisted image paths contain the simulator's install UUID. Rebuild the cache on launch.
 Storage.removeItemSync("liner.queryCache");
 Storage.setItemSync("liner.projectId", JSON.stringify(projectNames));
-Storage.setItemSync("liner.appearance", JSON.stringify("light"));
 Storage.setItemSync("liner.historySort", JSON.stringify("newest"));
+Appearance.setColorScheme("light");
 
 require("expo-router/entry");

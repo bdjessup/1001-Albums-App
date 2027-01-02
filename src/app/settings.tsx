@@ -15,19 +15,11 @@ import { STREAMING_SERVICES, isStreamingServiceId, DEFAULT_STREAMING_SERVICE } f
 import { openReader, selectionHaptic } from "@/data/actions";
 import {
   albumColorsAtom,
-  appearanceAtom,
   preferredServiceAtom,
   projectIdAtom,
   removeProjectAtom,
-  type AppearancePreference,
 } from "@/data/atoms";
 import { useTheme } from "@/theme/theme-context";
-
-const APPEARANCE_OPTIONS: readonly { value: AppearancePreference; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-];
 
 const SERVICE_OPTIONS = STREAMING_SERVICES.map((s) => ({ value: s.id, label: s.name }));
 
@@ -42,12 +34,11 @@ export default function SettingsScreen() {
   const projectId = useAtomValue(projectIdAtom);
   const removeProject = useSetAtom(removeProjectAtom);
   const [service, setService] = useAtom(preferredServiceAtom);
-  const [appearance, setAppearance] = useAtom(appearanceAtom);
   const [albumColors, setAlbumColors] = useAtom(albumColorsAtom);
   const version = `${Application.nativeApplicationVersion ?? "1.0.0"} (${Application.nativeBuildVersion ?? "dev"})`;
 
   const disconnect = () => projectId &&
-    Alert.alert(`Remove ${projectLabel(projectId)} from 1001 Albums Companion?`, "Your ratings stay on 1001 Albums Generator. You can reconnect any time.", [
+    Alert.alert(`Disconnect ${projectLabel(projectId)}?`, "Your ratings stay on 1001 Albums Generator. You can reconnect any time.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Disconnect",
@@ -96,16 +87,6 @@ export default function SettingsScreen() {
           </FieldGroup.Section>
 
           <FieldGroup.Section title="Appearance">
-            <SettingsChoice
-              label="Theme"
-              icon="sparkles"
-              value={appearance}
-              options={APPEARANCE_OPTIONS}
-              onChange={(next) => {
-                selectionHaptic();
-                setAppearance(next);
-              }}
-            />
             <Switch label="Colours from album art" value={albumColors} onValueChange={setAlbumColors} />
           </FieldGroup.Section>
 
