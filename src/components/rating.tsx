@@ -15,7 +15,7 @@ export function RatingStars({ rating, size = 14, color }: { rating: AlbumRating;
   const theme = useTheme();
   if (rating === "did-not-listen" || rating === null) {
     return (
-      <AppText variant="footnote" tone="tertiary" accessibilityLabel={describeRating(rating)}>
+      <AppText variant="footnote" tone="secondary" accessibilityLabel={describeRating(rating)}>
         {rating === null ? "Not rated" : "Didn't listen"}
       </AppText>
     );

@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
   wrap: {
     flexDirection: "row",
     flexWrap: "wrap",
+    justifyContent: "center",
     gap: 6,
   },
   chip: {
