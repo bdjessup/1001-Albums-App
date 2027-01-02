@@ -42,9 +42,6 @@ export const removeProjectAtom = atom(null, (get, set, id: string) => {
 
 export const preferredServiceAtom = persisted<StreamingServiceId>("preferredService", DEFAULT_STREAMING_SERVICE);
 
-export type AppearancePreference = "system" | "light" | "dark";
-export const appearanceAtom = persisted<AppearancePreference>("appearance", "system");
-
 /** Tint album screens with colours from the cover art. */
 export const albumColorsAtom = persisted<boolean>("albumColors", true);
 
