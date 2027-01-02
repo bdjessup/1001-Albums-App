@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { useState } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { coverSources } from "@/core/album";
@@ -28,6 +29,8 @@ export function AlbumCover({
   const theme = useTheme();
   const radius = large ? theme.shapes.coverLarge : theme.shapes.cover;
   const sources = coverSources(album);
+  const uri = sources[0]?.uri;
+  const [failedUri, setFailedUri] = useState<string>();
   return (
     <View
       style={[
@@ -42,23 +45,26 @@ export function AlbumCover({
         style,
       ]}
     >
-      {sources.length > 0 ? (
+      {!uri || failedUri === uri ? (
+        <View style={styles.placeholder}>
+          <Icon name="music" size={size * 0.35} color={theme.colors.textTertiary} />
+        </View>
+      ) : null}
+      {uri ? (
         <Image
           source={sources}
           style={[StyleSheet.absoluteFill, { borderRadius: radius }]}
           contentFit="cover"
           transition={large ? 250 : 120}
-          recyclingKey={sources[0]?.uri}
+          recyclingKey={uri}
+          onError={() => setFailedUri(uri)}
+          onLoad={() => setFailedUri(undefined)}
           priority={priority}
           cachePolicy="disk"
           accessibilityLabel={`${album.name} by ${album.artist}, album cover`}
           accessible
         />
-      ) : (
-        <View style={styles.placeholder}>
-          <Icon name="music" size={size * 0.35} color={theme.colors.textTertiary} />
-        </View>
-      )}
+      ) : null}
     </View>
   );
 }

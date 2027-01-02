@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AlbumBody } from "@/components/album-body";
@@ -8,7 +8,7 @@ import { Icon } from "@/components/icon";
 import { HeaderActions } from "@/components/native/header-actions";
 import { ScreenMessage } from "@/components/native/screen-message";
 import { ErrorView, LoadingView } from "@/components/query-state";
-import { ProjectMenu } from "@/components/project-menu";
+import { ProjectMenu } from "@/components/native/project-menu";
 import { AppText } from "@/components/text";
 import { currentAlbumNumber } from "@/core/history";
 import { computeStats, globalRatingFor, LIST_SIZE } from "@/core/stats";
@@ -110,11 +110,21 @@ export default function TodayScreen() {
         />
         <SafeAreaView edges={theme.isIOS ? ["left", "right", "bottom"] : ["left", "right"]} cornerAdaptation="horizontal" style={styles.body}>
           {project.paused ? (
-            <View style={[styles.paused, { backgroundColor: theme.colors.accentSoft }]}>
-              <Icon name="paused" size={20} color={theme.colors.text} />
-              <AppText variant="subheadline" style={styles.pausedText} onPress={openProjectPage}>
-                Your project is paused. New albums resume when you unpause it on 1001 Albums Generator.
-              </AppText>
+            <View style={styles.pausedColumn}>
+              <View style={[styles.paused, { backgroundColor: theme.colors.accentSoft }]}>
+                <Pressable
+                  onPress={openProjectPage}
+                  accessibilityRole="link"
+                  android_ripple={{ color: `${theme.colors.text}1F` }}
+                  style={({ pressed }) => [styles.pausedContent, pressed && theme.isIOS && { backgroundColor: theme.colors.fill }]}
+                >
+                  <Icon name="paused" size={20} color={theme.colors.text} />
+                  <AppText variant="subheadline" style={styles.pausedText}>
+                    Your project is paused. New albums resume when you unpause it on 1001 Albums Generator.
+                  </AppText>
+                  <Icon name="external" size={14} color={theme.colors.textSecondary} weight="semibold" />
+                </Pressable>
+              </View>
             </View>
           ) : null}
           <AlbumBody
@@ -133,15 +143,23 @@ export default function TodayScreen() {
 
 const styles = StyleSheet.create({
   body: { paddingBottom: 32 },
+  pausedColumn: {
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    paddingHorizontal: 16,
+    paddingTop: 8,
+  },
   paused: {
+    borderRadius: 12,
+    borderCurve: "continuous",
+    overflow: "hidden",
+  },
+  pausedContent: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    marginHorizontal: 16,
-    marginTop: 8,
     padding: 12,
-    borderRadius: 12,
-    borderCurve: "continuous",
   },
   pausedText: {
     flex: 1,

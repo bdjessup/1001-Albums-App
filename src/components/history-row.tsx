@@ -12,8 +12,6 @@ import { LinkPressable } from "./link-pressable";
 import { RatingStars } from "./rating";
 import { AppText } from "./text";
 
-export const HISTORY_ROW_HEIGHT = 80;
-
 /**
  * One album in History. Tapping pushes the album page; on iOS the cover zooms
  * into the page's cover (Link.AppleZoom), a long press peeks a live preview of
@@ -55,7 +53,7 @@ export const HistoryRow = memo(function HistoryRow({
             </AppText>
             <RatingStars rating={entry.rating} size={12} />
           </View>
-          <AppText variant="caption" tone="tertiary" tabular>
+          <AppText variant="caption" tone="secondary" tabular>
             {entry.number}
           </AppText>
         </LinkPressable>
@@ -76,8 +74,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    height: HISTORY_ROW_HEIGHT,
+    minHeight: 80,
     paddingHorizontal: 16,
+    paddingVertical: 8,
   },
   text: {
     flex: 1,

@@ -49,7 +49,7 @@ export function AlbumHero({
           <Image source={{ uri: blurred }} style={[StyleSheet.absoluteFill, styles.blur]} blurRadius={40} contentFit="cover" />
         ) : null}
         <LinearGradient
-          colors={[`${theme.colors.backgroundPlain}00`, theme.colors.backgroundPlain]}
+          colors={[`${theme.colors.background}00`, theme.colors.background]}
           locations={[0.35, 1]}
           style={StyleSheet.absoluteFill}
         />

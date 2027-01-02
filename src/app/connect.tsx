@@ -1,4 +1,5 @@
 import { router, Stack } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
@@ -9,9 +10,14 @@ import { useTheme } from "@/theme/theme-context";
 
 export default function ConnectScreen() {
   const theme = useTheme();
+  const headerHeight = useHeaderHeight();
   return (
     <SafeAreaProvider>
-      <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.colors.background }} behavior={theme.isIOS ? "padding" : undefined}>
+      <KeyboardAvoidingView
+        style={{ flex: 1, backgroundColor: theme.colors.background }}
+        behavior="padding"
+        keyboardVerticalOffset={headerHeight}
+      >
         {theme.isIOS ? (
           <Stack.Toolbar placement="left">
             <Stack.Toolbar.Button icon={sfSymbol("close")} accessibilityLabel="Cancel" onPress={() => router.back()}>Cancel</Stack.Toolbar.Button>

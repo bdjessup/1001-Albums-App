@@ -5,6 +5,20 @@ import { useTheme } from "@/theme/theme-context";
 import { Icon, type IconName } from "./icon";
 import { AppText } from "./text";
 
+export function SectionHeader({ title }: { title: string }) {
+  const theme = useTheme();
+  return (
+    <AppText
+      variant={theme.isIOS ? "footnote" : "label"}
+      tone={theme.isIOS ? "secondary" : "accent"}
+      style={[styles.header, theme.isIOS && styles.iosHeader]}
+      accessibilityRole="header"
+    >
+      {theme.isIOS ? title.toUpperCase() : title}
+    </AppText>
+  );
+}
+
 /**
  * A titled group of content. iOS: an inset-grouped section (small uppercase
  * header, rounded card). Android: an M3 section with a title-small header in
@@ -26,16 +40,7 @@ export function Section({
   const theme = useTheme();
   return (
     <View style={[styles.section, style]}>
-      {title ? (
-        <AppText
-          variant={theme.isIOS ? "footnote" : "label"}
-          tone={theme.isIOS ? "secondary" : "accent"}
-          style={[styles.header, theme.isIOS && styles.iosHeader]}
-          accessibilityRole="header"
-        >
-          {theme.isIOS ? title.toUpperCase() : title}
-        </AppText>
-      ) : null}
+      {title ? <SectionHeader title={title} /> : null}
       <View
         style={[
           styles.card,
@@ -95,14 +100,14 @@ export function ActionRow({
     >
       <Icon name={icon} size={20} color={theme.colors.accent} />
       <View style={styles.rowText}>
-        <AppText numberOfLines={1}>{label}</AppText>
+        <AppText>{label}</AppText>
         {detail ? (
-          <AppText variant="footnote" tone="secondary" numberOfLines={1}>
+          <AppText variant="footnote" tone="secondary">
             {detail}
           </AppText>
         ) : null}
       </View>
-      <Icon name={external ? "external" : "chevronRight"} size={14} color={theme.colors.textTertiary} weight="semibold" />
+      {external ? <Icon name="external" size={14} color={theme.colors.textTertiary} weight="semibold" /> : null}
     </Pressable>
   );
 }

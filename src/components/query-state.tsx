@@ -1,4 +1,5 @@
 import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { isApiError } from "@/core/client";
 import { useTheme } from "@/theme/theme-context";
@@ -7,8 +8,9 @@ import type { ScreenMessageProps } from "./native/screen-message.types";
 
 export function LoadingView() {
   const theme = useTheme();
+  const { left, right } = useSafeAreaInsets();
   return (
-    <View style={[StyleSheet.absoluteFill, styles.center]}>
+    <View style={[StyleSheet.absoluteFill, styles.center, { paddingLeft: left, paddingRight: right }]}>
       <ActivityIndicator color={theme.isIOS ? undefined : theme.colors.accent} size="large" />
     </View>
   );

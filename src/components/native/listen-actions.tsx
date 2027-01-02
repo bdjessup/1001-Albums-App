@@ -1,5 +1,6 @@
 import { Button } from "@expo/ui";
-import { MenuView } from "@expo/ui/community/menu";
+import { MenuView, type MenuComponentRef } from "@expo/ui/community/menu";
+import { useRef } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { readableTextOn } from "@/core/color";
@@ -16,6 +17,7 @@ import type { ListenActionsProps } from "./listen-actions.types";
  */
 export function ListenActions({ album, primary, others, accent }: ListenActionsProps) {
   const theme = useTheme();
+  const menuRef = useRef<MenuComponentRef>(null);
   if (!primary) return null;
   const actions = [
     ...others.map((link) => ({ id: link.id, title: `Listen on ${link.name}` })),
@@ -32,6 +34,7 @@ export function ListenActions({ album, primary, others, accent }: ListenActionsP
         />
       </NativeHost>
       <MenuView
+        ref={menuRef}
         actions={actions}
         colorScheme={theme.scheme}
         onPressAction={({ nativeEvent }) => {
@@ -41,7 +44,9 @@ export function ListenActions({ album, primary, others, accent }: ListenActionsP
           if (link) void openExternal(link.url);
         }}
       >
+        {/* A Pressable takes the touch from MenuView, so it has to open the menu itself. */}
         <Pressable
+          onPress={() => menuRef.current?.show()}
           accessibilityLabel="More listening options"
           accessibilityRole="button"
           android_ripple={{ color: theme.colors.fill, borderless: true }}

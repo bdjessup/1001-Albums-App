@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 
 import { formatAverage } from "@/core/album";
 import type { Disagreement, GroupStat } from "@/core/stats";
@@ -11,12 +11,22 @@ import { LinkPressable } from "./link-pressable";
 import { AppText } from "./text";
 
 const countFormat = new Intl.NumberFormat();
+const TILE_PADDING = 14;
+
+/** How far AppText lets text grow at the person's text size. */
+function useTextScale() {
+  return Math.min(useWindowDimensions().fontScale, 2);
+}
 
 /** A big number with a caption, in a row of two or three. */
 export function StatTile({ value, label, icon }: { value: string; label: string; icon?: IconName }) {
   const theme = useTheme();
+  // Wide enough for the longest word in a label (about 60pt), so tiles wrap before words split.
+  const flexBasis = Math.max(100, 2 * TILE_PADDING + 60 * useTextScale());
   return (
-    <View style={[styles.tile, { backgroundColor: theme.colors.surface, borderRadius: theme.isIOS ? 12 : theme.shapes.card }]}>
+    <View
+      style={[styles.tile, { flexBasis, backgroundColor: theme.colors.surface, borderRadius: theme.isIOS ? 12 : theme.shapes.card }]}
+    >
       {icon ? <Icon name={icon} size={18} color={theme.colors.accent} /> : null}
       <AppText variant="title2" tabular numberOfLines={1} adjustsFontSizeToFit>
         {value}
@@ -35,6 +45,7 @@ export function TileRow({ children }: { children: React.ReactNode }) {
 /** Horizontal bars for the 5 → 1 star distribution. */
 export function RatingDistribution({ distribution }: { distribution: readonly number[] }) {
   const theme = useTheme();
+  const textScale = useTextScale();
   const max = Math.max(1, ...distribution);
   return (
     <View style={styles.bars}>
@@ -42,13 +53,13 @@ export function RatingDistribution({ distribution }: { distribution: readonly nu
         const count = distribution[stars - 1] ?? 0;
         return (
           <View key={stars} style={styles.barRow} accessible accessibilityLabel={`${stars} stars: ${count} albums`}>
-            <AppText variant="footnote" tone="secondary" style={styles.barLabel} tabular>
+            <AppText variant="footnote" tone="secondary" style={{ width: 28 * textScale }} tabular>
               {stars}★
             </AppText>
             <View style={[styles.track, { backgroundColor: theme.colors.fill }]}>
               <View style={[styles.fill, { width: `${(count / max) * 100}%`, backgroundColor: theme.colors.star }]} />
             </View>
-            <AppText variant="footnote" tone="secondary" style={styles.barCount} tabular>
+            <AppText variant="footnote" tone="secondary" style={[styles.barCount, { width: 36 * textScale }]} tabular>
               {countFormat.format(count)}
             </AppText>
           </View>
@@ -162,9 +173,8 @@ const styles = StyleSheet.create({
   },
   tile: {
     flexGrow: 1,
-    flexBasis: 100,
     gap: 4,
-    padding: 14,
+    padding: TILE_PADDING,
     borderCurve: "continuous",
   },
   bars: {
@@ -175,11 +185,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 10,
   },
-  barLabel: {
-    width: 28,
-  },
   barCount: {
-    width: 36,
     textAlign: "right",
   },
   track: {

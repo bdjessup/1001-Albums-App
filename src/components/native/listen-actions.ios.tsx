@@ -1,8 +1,9 @@
-import { Button, HStack, Menu, Section } from "@expo/ui/swift-ui";
-import { buttonStyle, controlSize, frame, labelStyle, tint } from "@expo/ui/swift-ui/modifiers";
+import { Button, HStack, Image, Label, Menu, Section } from "@expo/ui/swift-ui";
+import { accessibilityLabel, buttonBorderShape, buttonStyle, controlSize, frame, tint } from "@expo/ui/swift-ui/modifiers";
 import { isLiquidGlassAvailable } from "expo-glass-effect";
 
 import { openExternal, selectionHaptic, shareAlbum } from "@/data/actions";
+import { useTheme } from "@/theme/theme-context";
 import { NativeHost } from "./native-host";
 import type { ListenActionsProps } from "./listen-actions.types";
 
@@ -12,30 +13,32 @@ import type { ListenActionsProps } from "./listen-actions.types";
  * versions get the bordered equivalents. The overflow is a native UIMenu.
  */
 export function ListenActions({ album, primary, others, accent }: ListenActionsProps) {
+  const theme = useTheme();
   const glass = isLiquidGlassAvailable();
   if (!primary) return null;
   return (
     <NativeHost matchContents={{ vertical: true }} style={{ width: "100%" }} seedColor={accent}>
       <HStack spacing={12}>
         <Button
-          label={`Play on ${primary.name}`}
-          systemImage="play.fill"
           onPress={() => openExternal(primary.url)}
           modifiers={[
             buttonStyle(glass ? "glassProminent" : "borderedProminent"),
             controlSize("large"),
             tint(accent),
-            frame({ maxWidth: 10_000 }),
           ]}
-        />
+        >
+          {/* SwiftUI draws the button around its label, so the label has to be the wide part. 360 fills a phone row. */}
+          <Label title={`Play on ${primary.name}`} systemImage="play.fill" modifiers={[frame({ maxWidth: 360 })]} />
+        </Button>
         <Menu
-          label="More"
-          systemImage="ellipsis"
+          label={<Image systemName="ellipsis" size={17} modifiers={[frame({ width: 24, height: 24 })]} />}
           modifiers={[
             buttonStyle(glass ? "glass" : "bordered"),
             controlSize("large"),
-            labelStyle("iconOnly"),
-            tint(accent),
+            buttonBorderShape("circle"),
+            // The album colour is darkened for white text on it, so as an icon it can vanish in dark mode.
+            tint(theme.colors.text),
+            accessibilityLabel("More"),
           ]}
         >
           {others.length > 0 ? (

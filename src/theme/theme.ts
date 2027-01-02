@@ -18,10 +18,8 @@ export const isIOS = process.env.EXPO_OS === "ios";
 export type ColorSchemeName = "light" | "dark";
 
 export interface Palette {
-  /** Grouped screens (settings, stats). */
+  /** Every screen, so cards on `surface` stand out. */
   background: string;
-  /** Content screens (today, album). */
-  backgroundPlain: string;
   /** Cards and list cells on `background`. */
   surface: string;
   /** Raised elements on `surface` (chips, inner wells). */
@@ -44,7 +42,6 @@ export const BRAND = "#F2542D";
 
 const iosLight: Palette = {
   background: "#F2F2F7",
-  backgroundPlain: "#FFFFFF",
   surface: "#FFFFFF",
   surfaceRaised: "#F2F2F7",
   separator: "#C6C6C8",
@@ -56,13 +53,12 @@ const iosLight: Palette = {
   onAccent: "#FFFFFF",
   accentSoft: "#E8461F1F",
   star: "#FF9500",
-  positive: "#34C759",
+  positive: "#248A3D",
   negative: "#FF3B30",
 };
 
 const iosDark: Palette = {
   background: "#000000",
-  backgroundPlain: "#000000",
   surface: "#1C1C1E",
   surfaceRaised: "#2C2C2E",
   separator: "#38383A",
@@ -81,7 +77,6 @@ const iosDark: Palette = {
 // Material 3 roles from a tonal palette seeded with BRAND (SchemeTonalSpot).
 const androidLight: Palette = {
   background: "#FFF8F6", // surface
-  backgroundPlain: "#FFF8F6",
   surface: "#FCEAE5", // surfaceContainer
   surfaceRaised: "#F6E4DF", // surfaceContainerHigh
   separator: "#D8C2BC", // outlineVariant
@@ -99,7 +94,6 @@ const androidLight: Palette = {
 
 const androidDark: Palette = {
   background: "#1A110F",
-  backgroundPlain: "#1A110F",
   surface: "#271D1B",
   surfaceRaised: "#322825",
   separator: "#534340",

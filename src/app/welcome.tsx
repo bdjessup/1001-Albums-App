@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import { useEffect, useRef } from "react";
+import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ConnectForm } from "@/components/connect-form";
@@ -16,9 +17,24 @@ const FEATURES: { icon: IconName; title: string; body: string }[] = [
 /** First run: shown until a project is connected (see the root layout's guards). */
 export default function WelcomeScreen() {
   const theme = useTheme();
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const formY = useRef(0);
+
+  // The form is at the bottom of the page; bring it to the top of what the keyboard leaves visible.
+  const revealForm = () => {
+    if (Keyboard.isVisible()) scrollRef.current?.scrollTo({ y: formY.current - 16 });
+  };
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidShow", revealForm);
+    return () => subscription.remove();
+  }, []);
+
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.colors.backgroundPlain }} behavior={theme.isIOS ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.colors.background }} behavior="padding">
       <ScrollView
+        ref={scrollRef}
+        // Android adds the keyboard padding after keyboardDidShow, so there is only room to scroll once this fires.
+        onLayout={revealForm}
         contentInsetAdjustmentBehavior="never"
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -49,7 +65,9 @@ export default function WelcomeScreen() {
               ))}
             </View>
 
-            <ConnectForm />
+            <View onLayout={(event) => { formY.current = event.nativeEvent.layout.y; }}>
+              <ConnectForm />
+            </View>
           </View>
         </SafeAreaView>
       </ScrollView>

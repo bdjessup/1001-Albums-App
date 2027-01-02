@@ -123,7 +123,7 @@ export function AlbumBody({
       </Section>
 
       {entry ? (
-        <AppText variant="footnote" tone="tertiary" align="center">
+        <AppText variant="footnote" tone="secondary" align="center">
           Album {entry.number} · {dateFormat.format(new Date(entry.generatedAt))}
         </AppText>
       ) : null}

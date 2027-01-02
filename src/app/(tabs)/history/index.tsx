@@ -121,20 +121,25 @@ export default function HistoryScreen() {
         renderItem={renderItem}
         renderSectionHeader={({ section }) =>
           section.title ? (
-            <View style={[styles.sectionHeader, { backgroundColor: theme.colors.background }]}>
+            <View style={styles.sectionHeader}>
               <AppText variant={theme.isIOS ? "headline" : "label"} tone={theme.isIOS ? "primary" : "accent"}>
                 {section.title}
               </AppText>
             </View>
           ) : null
         }
-        stickySectionHeadersEnabled={theme.isIOS}
+        // On iOS a sticky heading pins under the transparent navigation bar, not below it.
+        stickySectionHeadersEnabled={false}
         contentInsetAdjustmentBehavior="automatic"
         keyboardDismissMode="on-drag"
         initialNumToRender={14}
         windowSize={11}
         style={{ backgroundColor: theme.colors.background }}
-        contentContainerStyle={[{ paddingLeft: left, paddingRight: right }, sections.length === 0 && styles.emptyContainer]}
+        contentContainerStyle={[
+          styles.content,
+          { maxWidth: 760 + left + right, paddingLeft: left, paddingRight: right },
+          sections.length === 0 && styles.emptyContainer,
+        ]}
         ListEmptyComponent={
           <View style={styles.empty}>
           {filtering ? (
@@ -167,6 +172,10 @@ export default function HistoryScreen() {
 }
 
 const styles = StyleSheet.create({
+  content: {
+    width: "100%",
+    alignSelf: "center",
+  },
   sectionHeader: {
     paddingHorizontal: 16,
     paddingTop: 16,

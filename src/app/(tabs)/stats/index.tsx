@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ProgressRing } from "@/components/native/progress-ring";
 import { ScreenMessage } from "@/components/native/screen-message";
 import { ErrorView, LoadingView } from "@/components/query-state";
-import { Section } from "@/components/section";
+import { Section, SectionHeader } from "@/components/section";
 import {
   CoverShelf,
   DisagreementList,
@@ -50,7 +50,12 @@ export default function StatsScreen() {
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: theme.colors.background }}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[theme.colors.accent]} />
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          colors={[theme.colors.accent]}
+          progressBackgroundColor={theme.colors.surface}
+        />
       }
     >
       <SafeAreaView edges={["left", "right"]} cornerAdaptation="horizontal">
@@ -66,7 +71,7 @@ export default function StatsScreen() {
                   {remaining > 0 ? `${countFormat.format(remaining)} albums to go` : "You've finished the list"}
                 </AppText>
                 {started ? (
-                  <AppText variant="footnote" tone="tertiary">
+                  <AppText variant="footnote" tone="secondary">
                     Started {dateFormat.format(started)}
                   </AppText>
                 ) : null}
@@ -92,9 +97,9 @@ export default function StatsScreen() {
 
           {stats.fiveStars.length > 0 ? (
             <View style={styles.shelfSection}>
-              <AppText variant={theme.isIOS ? "title3" : "headline"} style={styles.shelfTitle} accessibilityRole="header">
-                Five stars
-              </AppText>
+              <View style={styles.shelfHeader}>
+                <SectionHeader title="Five stars" />
+              </View>
               <CoverShelf entries={stats.fiveStars} />
             </View>
           ) : null}
@@ -157,10 +162,10 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   shelfSection: {
-    gap: 10,
+    gap: 8,
     marginHorizontal: -16,
   },
-  shelfTitle: {
-    paddingHorizontal: 20,
+  shelfHeader: {
+    paddingHorizontal: 16,
   },
 });

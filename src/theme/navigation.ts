@@ -49,6 +49,5 @@ export function immersiveScreenOptions(theme: Theme): ScreenOptions {
     headerTransparent: true,
     headerBlurEffect: undefined,
     headerStyle: { backgroundColor: "transparent" },
-    contentStyle: { backgroundColor: theme.colors.backgroundPlain },
   };
 }
