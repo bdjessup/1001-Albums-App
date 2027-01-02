@@ -1,14 +1,13 @@
-import { Button } from "@expo/ui";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { isApiError, parseProjectInput, SITE_URL } from "@/core/client";
 import { openReader } from "@/data/actions";
 import { projectIdsAtom, selectProjectAtom } from "@/data/atoms";
 import { fetchProject } from "@/data/queries";
 import { useTheme } from "@/theme/theme-context";
-import { NativeHost } from "./native/native-host";
+import { PrimaryButton } from "./native/primary-button";
 import { AppText } from "./text";
 
 function errorMessage(error: unknown, projectId: string): string {
@@ -114,15 +113,20 @@ export function ConnectForm({ initialValue = "", onConnected }: { initialValue?:
         {checking ? (
           <ActivityIndicator color={theme.colors.accent} />
         ) : (
-          <NativeHost matchContents={{ vertical: true }} style={styles.buttonHost}>
-            <Button label="Continue" variant="filled" onPress={submit} style={{ width: "100%" }} />
-          </NativeHost>
+          <PrimaryButton label="Continue" onPress={submit} />
         )}
       </View>
 
-      <AppText variant="footnote" tone="accent" align="center" onPress={() => openReader(SITE_URL)} accessibilityRole="link">
-        New to 1001 Albums Generator? Start a project
-      </AppText>
+      <Pressable
+        onPress={() => openReader(SITE_URL)}
+        accessibilityRole="link"
+        android_ripple={{ color: theme.colors.fill }}
+        style={({ pressed }) => [styles.link, pressed && theme.isIOS && styles.linkPressed]}
+      >
+        <AppText variant="footnote" tone="accent" align="center">
+          New to 1001 Albums Generator? Start a project
+        </AppText>
+      </Pressable>
     </View>
   );
 }
@@ -143,7 +147,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginVertical: 8,
   },
-  buttonHost: {
-    width: "100%",
+  link: {
+    minHeight: 48,
+    justifyContent: "center",
+  },
+  linkPressed: {
+    opacity: 0.5,
   },
 });
