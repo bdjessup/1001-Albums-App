@@ -1,10 +1,11 @@
-import { MenuView } from "@expo/ui/community/menu";
+import { MenuView, type MenuComponentRef } from "@expo/ui/community/menu";
 import { Stack } from "expo-router";
+import { useRef } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { useTheme } from "@/theme/theme-context";
 import { Icon } from "../icon";
-import type { HeaderAction } from "./header-actions.types";
+import type { HeaderAction, HeaderMenuGroup } from "./header-actions.types";
 
 function IconButton({ action, onPress }: { action: HeaderAction; onPress?: () => void }) {
   const theme = useTheme();
@@ -22,12 +23,37 @@ function IconButton({ action, onPress }: { action: HeaderAction; onPress?: () =>
   );
 }
 
+function MenuButton({ action, menu }: { action: HeaderAction; menu: HeaderMenuGroup[] }) {
+  const theme = useTheme();
+  const menuRef = useRef<MenuComponentRef>(null);
+  return (
+    <MenuView
+      ref={menuRef}
+      colorScheme={theme.scheme}
+      // Flat, with a heading row per group: nested groups would hide the choices in submenus.
+      actions={menu.flatMap((group) => [
+        { title: group.title, titleColor: theme.colors.accent, attributes: { disabled: true } },
+        ...group.items.map((item) => ({
+          id: item.id,
+          title: item.title,
+          state: item.selected ? ("on" as const) : ("off" as const),
+        })),
+      ])}
+      onPressAction={({ nativeEvent }) => {
+        menu.flatMap((group) => group.items).find((item) => item.id === nativeEvent.event)?.onPress();
+      }}
+    >
+      {/* A Pressable takes the touch from MenuView, so it has to open the menu itself. */}
+      <IconButton action={action} onPress={() => menuRef.current?.show()} />
+    </MenuView>
+  );
+}
+
 /**
  * Android: Material 3 top-app-bar action icons with ripples; menus are
  * Material dropdowns (via @expo/ui's menu) with checked items.
  */
 export function HeaderActions({ actions }: { actions: HeaderAction[] }) {
-  const theme = useTheme();
   return (
     <Stack.Screen
       options={{
@@ -35,26 +61,7 @@ export function HeaderActions({ actions }: { actions: HeaderAction[] }) {
           <View style={styles.row}>
             {actions.map((action) =>
               action.menu ? (
-                <MenuView
-                  key={action.id}
-                  colorScheme={theme.scheme}
-                  actions={action.menu.map((group) => ({
-                    id: group.title,
-                    title: group.title,
-                    subactions: group.items.map((item) => ({
-                      id: item.id,
-                      title: item.title,
-                      state: item.selected ? ("on" as const) : ("off" as const),
-                    })),
-                  }))}
-                  onPressAction={({ nativeEvent }) => {
-                    for (const group of action.menu ?? []) {
-                      group.items.find((item) => item.id === nativeEvent.event)?.onPress();
-                    }
-                  }}
-                >
-                  <IconButton action={action} />
-                </MenuView>
+                <MenuButton key={action.id} action={action} menu={action.menu} />
               ) : (
                 <IconButton key={action.id} action={action} onPress={action.onPress} />
               ),

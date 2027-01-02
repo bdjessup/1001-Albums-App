@@ -8,7 +8,7 @@ import { Icon } from "@/components/icon";
 import { HeaderActions } from "@/components/native/header-actions";
 import { ScreenMessage } from "@/components/native/screen-message";
 import { ErrorView, LoadingView } from "@/components/query-state";
-import { ProjectMenu } from "@/components/project-menu";
+import { ProjectMenu } from "@/components/native/project-menu";
 import { AppText } from "@/components/text";
 import { currentAlbumNumber } from "@/core/history";
 import { computeStats, globalRatingFor, LIST_SIZE } from "@/core/stats";

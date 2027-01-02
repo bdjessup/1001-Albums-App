@@ -24,6 +24,7 @@ export const ICONS = {
   search: { ios: "magnifyingglass", android: "search" },
   check: { ios: "checkmark", android: "check" },
   chevronRight: { ios: "chevron.right", android: "chevron_right" },
+  dropdown: { ios: "chevron.down", android: "arrow_drop_down" },
   music: { ios: "music.note", android: "music_note" },
   warning: { ios: "exclamationmark.triangle", android: "warning" },
   offline: { ios: "wifi.slash", android: "wifi_off" },

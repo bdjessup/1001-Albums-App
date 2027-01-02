@@ -2,11 +2,12 @@ import { router, Stack } from "expo-router";
 import { useVerticalBarEdgeIOS } from "expo-status-bar";
 import { useAtomValue, useSetAtom } from "jotai";
 
-import { sfSymbol } from "./icon";
+import { sfSymbol } from "../icon";
 import { projectLabel } from "@/core/projects";
 import { selectionHaptic } from "@/data/actions";
 import { projectIdsAtom, selectProjectAtom } from "@/data/atoms";
 
+/** iOS: a bar button with a native UIMenu of the followed projects. */
 export function ProjectMenu() {
   const verticalBar = useVerticalBarEdgeIOS();
   const projects = useAtomValue(projectIdsAtom);
